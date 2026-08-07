@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Régimen Académico y acuerdos para convivir mejor</title>
+<style>
+:root{
+ --azul:#124c73;--azul2:#0a3552;--celeste:#e7f6fb;--turq:#1e9aa5;
+ --verde:#247a4d;--amarillo:#f1c75b;--rojo:#b84646;--violeta:#6852a3;
+ --tinta:#173042;--fondo:#f4fafc;--blanco:#fff;--borde:#c7e0e8;
+ --sombra:0 10px 28px rgba(10,53,82,.10);--fs:16px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:var(--fs)}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.6}
+body.contrast{--fondo:#000;--blanco:#111;--tinta:#fff;--borde:#fff;--celeste:#171717;--azul:#7fd8ff;--azul2:#fff;--turq:#7fffd4;--verde:#8cffb4;--amarillo:#ffe66d;--rojo:#ff8d8d;--violeta:#d8c8ff}
+a{color:inherit}
+header{background:linear-gradient(135deg,#092f49,#12547d,#1a9ba4);color:#fff;padding:70px 20px 58px;text-align:center;position:relative;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff18}
+header:before{width:280px;height:280px;right:-80px;top:-110px}
+header:after{width:190px;height:190px;left:-65px;bottom:-95px}
+header h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.02;max-width:1000px;margin:0 auto 18px}
+header p{max-width:880px;margin:0 auto 22px;font-size:1.2rem}
+.badge{display:inline-block;background:#fff;color:#0a3552;padding:7px 14px;border-radius:999px;font-weight:bold;margin-bottom:20px}
+.start{display:inline-block;background:#fff;color:#0a3552;text-decoration:none;padding:13px 20px;border-radius:12px;font-weight:bold}
+nav{position:sticky;top:0;z-index:20;background:var(--blanco);border-bottom:1px solid var(--borde);box-shadow:0 3px 12px #0002}
+nav .wrap{max-width:1180px;margin:auto;display:flex;gap:8px;align-items:center;overflow:auto;padding:9px 12px}
+nav a{white-space:nowrap;text-decoration:none;font-weight:bold;padding:8px 11px;border-radius:9px;color:var(--azul2)}
+nav a:hover{background:var(--celeste)}
+.tools{margin-left:auto;display:flex;gap:6px}
+button,.btn{border:0;border-radius:11px;padding:10px 14px;font:inherit;font-weight:bold;cursor:pointer}
+button:hover,.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.primary{background:var(--azul);color:white}.secondary{background:var(--turq);color:white}
+.neutral{background:#e4eef2;color:#173042}.good{background:var(--verde);color:white}.bad{background:var(--rojo);color:white}
+main{max-width:1180px;margin:auto;padding:30px 18px 80px}
+section{background:var(--blanco);margin:24px 0;padding:30px;border-radius:22px;box-shadow:var(--sombra);border:1px solid var(--borde)}
+h2{color:var(--azul2);font-size:2rem;margin:0 0 14px} h3{color:var(--azul);margin-top:26px}
+.lead{font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.card{border:1px solid var(--borde);border-radius:15px;padding:18px;background:color-mix(in srgb,var(--blanco) 92%,var(--celeste))}
+.card strong{display:block;color:var(--azul2);font-size:1.08rem;margin-bottom:7px}
+.card.focus{border:3px solid var(--turq);background:var(--celeste)}
+.icon{font-size:2rem}
+.callout{background:var(--celeste);border-left:6px solid var(--turq);padding:17px;border-radius:10px;margin:18px 0}
+.warning{background:#fff7d9;border-left-color:var(--amarillo);color:#453700}
+.success{background:#e8f7ee;border-left-color:var(--verde);color:#173c27}
+.question{background:#f1edfb;border-left-color:var(--violeta)}
+details{border:1px solid var(--borde);border-radius:12px;padding:12px 15px;margin:10px 0;background:var(--blanco)}
+summary{cursor:pointer;font-weight:bold;color:var(--azul2)}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--borde);padding:12px;text-align:left;vertical-align:top}
+th{background:var(--celeste);color:var(--azul2)}
+.activity{border:2px solid var(--borde);border-radius:16px;padding:18px;margin:18px 0}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;background:#edf6f9;color:#173042;border:2px solid transparent}
+.choice.selected{border-color:var(--azul)}
+.feedback{display:none;margin-top:10px;padding:12px;border-radius:10px;font-weight:bold}
+.feedback.ok{display:block;background:#e4f5ea;color:#17613a}
+.feedback.no{display:block;background:#fde8e8;color:#842929}
+textarea,input,select{width:100%;padding:11px;border:1px solid #a8c7d2;border-radius:9px;font:inherit;margin:6px 0 10px;background:var(--blanco);color:var(--tinta)}
+.checklist label{display:block;padding:10px;border:1px solid var(--borde);border-radius:10px;margin:7px 0}
+.checklist input{width:auto;margin-right:8px}
+.progress-shell{height:12px;background:#dbe9ee;border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--turq),var(--azul));transition:.3s}
+.small{font-size:.9rem;color:#4d6877}
+.hidden{display:none}
+.toplink{display:block;text-align:right;margin-top:14px;font-weight:bold;color:var(--azul)}
+footer{background:var(--azul2);color:white;text-align:center;padding:28px}
+@media(max-width:700px){section{padding:21px}.tools{margin-left:0}.tools button{padding:8px}.hide-mobile{display:none}table{font-size:.9rem}}
+@media print{nav,.no-print,button{display:none!important}body{background:white}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<header>
+ <span class="badge">3.er año · Consejo de Aula</span>
+ <h1>Régimen Académico y acuerdos para convivir mejor</h1>
+ <p>Una propuesta para comprender cómo se organiza la escuela secundaria, cómo pueden participar las y los estudiantes y qué necesitamos saber antes de revisar nuestros acuerdos de convivencia.</p>
+ <a class="start" href="#regimen">Comenzar</a>
+</header>
+
+<nav aria-label="Navegación principal">
+ <div class="wrap">
+  <a href="#regimen">Régimen</a><a href="#secciones">8 secciones</a><a href="#seccion8">Sección VIII</a>
+  <a href="#participacion">Participación</a><a href="#descubrir">Descubrir</a><a href="#teoria">Conceptos</a>
+  <a href="#verificar">Checklist</a><a href="#cierre">Cierre</a>
+  <div class="tools">
+   <button class="neutral" onclick="changeFont(1)" aria-label="Aumentar texto">A+</button>
+   <button class="neutral" onclick="changeFont(-1)" aria-label="Reducir texto">A−</button>
+   <button class="neutral" onclick="toggleContrast()">Contraste</button>
+  </div>
+ </div>
+</nav>
+
+<main>
+<section aria-labelledby="avance">
+ <h2 id="avance">Tu recorrido</h2>
+ <div class="progress-shell" aria-label="Avance"><div class="progress-bar" id="progress"></div></div>
+ <p class="small" id="progressText">Avance orientativo: 0 %. No es una nota.</p>
+</section>
+
+<section id="regimen">
+ <h2>1. ¿Qué es el Régimen Académico?</h2>
+ <p class="lead">Es el marco regulatorio que organiza aspectos centrales de la escuela secundaria en La Pampa. No es solo un conjunto de trámites: influye en cómo se enseña, se evalúa, se acompaña a quienes lo necesitan, se garantizan las trayectorias y se construye la convivencia.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🧭</div><strong>Orienta la vida escolar</strong>Establece criterios comunes para que las decisiones no dependan únicamente de cada persona o de cada escuela.</div>
+  <div class="card"><div class="icon">🎓</div><strong>Protege trayectorias</strong>Busca favorecer el acceso, la permanencia, los aprendizajes, el egreso y la titulación.</div>
+  <div class="card"><div class="icon">⚖️</div><strong>Hace explícitas las reglas</strong>Regula evaluación, acreditación, promoción, acompañamientos, ingreso, movilidad, egreso y convivencia.</div>
+  <div class="card"><div class="icon">🤝</div><strong>Distribuye responsabilidades</strong>Define responsabilidades individuales y colectivas para estudiantes, docentes, equipos de gestión y familias.</div>
+ </div>
+ <div class="callout">
+  <strong>¿Quién lo impulsa?</strong> El documento se apoya en leyes nacionales y provinciales y en acuerdos del Consejo Federal de Educación. En la jurisdicción, el Ministerio de Educación de La Pampa lo presenta como instrumento para organizar y fortalecer la Educación Secundaria Obligatoria.
+ </div>
+ <div class="callout warning">
+  <strong>Idea clave:</strong> no es un texto exclusivo para personas adultas. Las decisiones que regula afectan directamente la experiencia escolar de las y los estudiantes.
+ </div>
+ <div class="activity">
+  <h3>Actividad breve: ¿qué cosas de tu vida escolar regula?</h3>
+  <p>Marcá todas las opciones que creas correctas.</p>
+  <label><input type="checkbox" class="regcheck"> Cómo se evalúa y acredita.</label><br>
+  <label><input type="checkbox" class="regcheck"> Cómo se acompaña una trayectoria escolar.</label><br>
+  <label><input type="checkbox" class="regcheck"> La convivencia y la participación.</label><br>
+  <label><input type="checkbox" class="regcheck"> El color obligatorio de todas las carpetas.</label><br>
+  <button class="primary" onclick="checkRegimen()">Comprobar</button>
+  <div id="regfb" class="feedback"></div>
+ </div>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="secciones">
+ <h2>2. Un recorrido por las ocho secciones</h2>
+ <p>Todas son importantes. Algunas se vinculan más con la tarea de equipos de gestión y docentes, pero varias influyen de manera directa en la vida de cada estudiante.</p>
+ <div class="grid">
+  <article class="card"><strong>I. Presentación</strong><p>Explica qué es el Régimen, qué leyes y acuerdos lo sostienen y por qué se necesita un marco común.</p><p><b>Ejemplo:</b> entender por qué una escuela no puede organizar cada aspecto sin considerar normas provinciales y nacionales.</p><span class="small">Interesa a toda la comunidad.</span></article>
+  <article class="card"><strong>II. Fundamentación</strong><p>Desarrolla las ideas que orientan el documento: obligatoriedad, inclusión, derecho a la educación y trayectorias completas.</p><p><b>Ejemplo:</b> pensar apoyos para que una dificultad no se convierta en abandono.</p><span class="small">Interesa a toda la comunidad.</span></article>
+  <article class="card"><strong>III. Estructura y organización</strong><p>Describe cómo se organiza la Educación Secundaria y sus propuestas institucionales.</p><p><b>Ejemplo:</b> comprender ciclos, orientaciones y responsabilidades institucionales.</p><span class="small">Especialmente gestión y docentes; también estudiantes y familias.</span></article>
+  <article class="card"><strong>IV. Dispositivos y proyectos de enseñanza</strong><p>Regula formas de organizar propuestas, proyectos y estrategias de enseñanza.</p><p><b>Ejemplo:</b> talleres, proyectos interdisciplinarios o formas alternativas de enseñar.</p><span class="small">Principalmente docentes y gestión.</span></article>
+  <article class="card"><strong>V. Cursada, evaluación, acreditación, calificación y promoción</strong><p>Explicita cómo se cursa, evalúa y reconoce lo aprendido.</p><p><b>Ejemplo:</b> saber qué significa acreditar un espacio curricular o cómo se comunica el desempeño.</p><span class="small">Muy relevante para estudiantes, familias y docentes.</span></article>
+  <article class="card"><strong>VI. Acompañamientos específicos</strong><p>Organiza apoyos para trayectorias que necesitan otras estrategias, tiempos o dispositivos.</p><p><b>Ejemplo:</b> recibir un acompañamiento cuando hay saberes pendientes o una trayectoria discontinua.</p><span class="small">Muy relevante para estudiantes, familias y docentes.</span></article>
+  <article class="card"><strong>VII. Ingreso, permanencia, movilidad y egreso</strong><p>Regula condiciones para entrar, permanecer, cambiar de institución y finalizar el nivel.</p><p><b>Ejemplo:</b> qué ocurre al pasar de una escuela a otra o al completar la secundaria.</p><span class="small">Relevante para estudiantes, familias y gestión.</span></article>
+  <article class="card focus"><strong>VIII. Convivencia y participación escolar</strong><p>Aborda acuerdos de convivencia, participación democrática, resolución no violenta de conflictos y órganos colegiados.</p><p><b>Ejemplo:</b> participar en un Consejo de Aula y proponer mejoras para la convivencia.</p><span class="small">Es la sección más cercana a la voz y participación estudiantil.</span></article>
+ </div>
+ <div class="callout warning"><strong>No confundamos:</strong> decir que la Sección VIII es la más cercana a la participación estudiantil no significa que las demás no importen. Evaluación, acompañamientos, permanencia y egreso también afectan directamente a las y los estudiantes.</div>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="seccion8">
+ <h2>3. La Sección VIII: convivir también se aprende</h2>
+ <p class="lead">La convivencia escolar no se reduce a “portarse bien”, evitar peleas o recibir sanciones. Supone aprender a vivir con otras personas, reconocer derechos, asumir responsabilidades, dialogar y construir respuestas colectivas ante los problemas.</p>
+ <div class="grid">
+  <div class="card"><strong>Participación</strong>Las y los estudiantes no son espectadores: pueden expresar necesidades, proponer acciones y formar parte de espacios democráticos.</div>
+  <div class="card"><strong>Prevención</strong>No se espera a que todo estalle. Se analizan problemas y se proponen estrategias para prevenirlos.</div>
+  <div class="card"><strong>Abordaje no violento</strong>Se favorecen el diálogo positivo, la negociación cooperativa, los círculos proactivos y la mediación.</div>
+  <div class="card"><strong>Corresponsabilidad</strong>La convivencia no depende solo de estudiantes. Las personas adultas también tienen responsabilidades.</div>
+ </div>
+ <div class="callout success"><strong>Convivencia democrática:</strong> significa participar, escuchar distintas voces, argumentar, acordar, cumplir responsabilidades y revisar las decisiones cuando dejan de funcionar.</div>
+ <details><summary>¿Qué lugar tienen los conflictos?</summary><p>Los conflictos no son necesariamente un fracaso. Pueden convertirse en oportunidades para comprender qué ocurrió, qué derechos o responsabilidades están en juego y qué respuesta ayuda a reparar y prevenir.</p></details>
+ <details><summary>¿Qué lugar tienen las personas adultas?</summary><p>Deben garantizar condiciones de participación, cuidar derechos, intervenir cuando sea necesario, orientar los procesos y no abandonar a las y los estudiantes frente a situaciones complejas.</p></details>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="participacion">
+ <h2>4. ¿Cómo participan las y los estudiantes?</h2>
+ <div class="grid">
+  <div class="card">
+   <strong>Consejo de Aula (CA)</strong>
+   <p>Es un espacio privilegiado de participación en el ámbito del aula. Permite analizar situaciones, proponer acciones, prevenir problemas y abordar conflictos mediante mecanismos participativos y no violentos.</p>
+   <ul><li>Analiza problemas de convivencia del aula.</li><li>Propone estrategias preventivas.</li><li>Promueve cuidado del espacio y del ambiente.</li><li>Visibiliza situaciones de violencia.</li><li>Formula necesidades o reclamos fundados.</li><li>Puede solicitar intervención del CEC.</li></ul>
+  </div>
+  <div class="card">
+   <strong>Consejo Escolar de Convivencia (CEC)</strong>
+   <p>Es un órgano colegiado de alcance institucional. Representa a distintos sectores de la comunidad educativa, asesora y formula propuestas sobre convivencia.</p>
+   <ul><li>Aborda cuestiones que exceden a un aula.</li><li>Analiza situaciones institucionales complejas.</li><li>Asesora y propone estrategias.</li><li>Se vincula con la elaboración y revisión de los Acuerdos Escolares de Convivencia.</li></ul>
+  </div>
+ </div>
+ <table>
+  <thead><tr><th>Aspecto</th><th>Consejo de Aula</th><th>Consejo Escolar de Convivencia</th></tr></thead>
+  <tbody>
+   <tr><td>Ámbito</td><td>El aula y situaciones cercanas al grupo.</td><td>La institución en su conjunto.</td></tr>
+   <tr><td>Participación estudiantil</td><td>Directa y frecuente.</td><td>Mediante representantes y según la organización institucional.</td></tr>
+   <tr><td>Temas</td><td>Convivencia del curso, prevención, cuidado, reclamos fundados y propuestas.</td><td>Situaciones que afectan la convivencia institucional y revisión de acuerdos.</td></tr>
+   <tr><td>Cuándo interviene</td><td>Como primer espacio cercano para dialogar y actuar.</td><td>Cuando el asunto excede al aula o requiere una mirada institucional.</td></tr>
+  </tbody>
+ </table>
+ <div class="callout warning"><strong>Dato normativo:</strong> la institución debe definir los mecanismos de decisión y la frecuencia de reuniones del Consejo de Aula. El Régimen señala que no deben pasar más de 15 días entre reuniones ordinarias.</div>
+ <div class="activity">
+  <h3>Repaso rápido</h3>
+  <p>“En varios cursos aparecen burlas reiteradas en redes y la situación ya afecta a toda la escuela”. ¿Qué espacio debería intervenir principalmente?</p>
+  <button class="choice" onclick="simpleAnswer(this,false,'partfb')">Solo el Consejo de Aula de un curso</button>
+  <button class="choice" onclick="simpleAnswer(this,true,'partfb')">El Consejo Escolar de Convivencia, articulando con los Consejos de Aula</button>
+  <div id="partfb" class="feedback"></div>
+ </div>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="descubrir">
+ <h2>5. Antes de definir: descubrimos qué es un acuerdo áulico</h2>
+
+ <div class="activity">
+  <h3>Actividad 1 · ¿Orden, prohibición, deseo, regla, acuerdo o consecuencia?</h3>
+  <p>Elegí la mejor categoría para cada frase.</p>
+  <div id="classify"></div>
+  <button class="neutral" onclick="renderClassify()">Reintentar</button>
+ </div>
+
+ <div class="activity">
+  <h3>Actividad 2 · ¿Qué aula queremos?</h3>
+  <p>Elegí tres condiciones que te parecen indispensables y transformalas en compromisos colectivos.</p>
+  <div class="checklist">
+   <label><input type="checkbox" class="want"> Poder hablar sin miedo a burlas.</label>
+   <label><input type="checkbox" class="want"> Escuchar cuando otra persona tiene la palabra.</label>
+   <label><input type="checkbox" class="want"> Cuidar materiales y espacios compartidos.</label>
+   <label><input type="checkbox" class="want"> Poder equivocarse y pedir ayuda.</label>
+   <label><input type="checkbox" class="want"> Cumplir la parte asumida en trabajos grupales.</label>
+  </div>
+  <label>Escriban un compromiso colectivo:</label><textarea placeholder="Ejemplo: Nos comprometemos a... para que..."></textarea>
+  <div class="callout question"><strong>Para debatir:</strong> ¿qué cambia cuando pasamos de “yo necesito” a “nos comprometemos”?</div>
+ </div>
+
+ <div class="activity">
+  <h3>Actividad 3 · Detectives de acuerdos</h3>
+  <div id="detectives"></div>
+  <button class="neutral" onclick="renderDetectives()">Reintentar</button>
+ </div>
+
+ <div class="activity">
+  <h3>Actividad 4 · De la queja al acuerdo</h3>
+  <label>Elegí una situación:</label>
+  <select id="problem">
+   <option>Interrupciones permanentes</option><option>Burlas</option><option>Uso del teléfono</option>
+   <option>Falta de escucha</option><option>Incumplimiento de tareas grupales</option>
+   <option>Desorden del aula</option><option>Exclusión de compañeros</option><option>Problemas con materiales</option>
+  </select>
+  <label>Transformala en un acuerdo claro, positivo y posible:</label>
+  <textarea id="rewrite" placeholder="Redactá qué conducta se espera y para qué..."></textarea>
+  <button class="primary" onclick="reviewRewrite()">Revisar con pistas</button>
+  <div id="rewritefb" class="feedback"></div>
+ </div>
+
+ <div class="activity">
+  <h3>Actividad 5 · ¿Quién debe participar?</h3>
+  <p>¿Cuál opción se acerca más a una construcción democrática?</p>
+  <button class="choice" onclick="simpleAnswer(this,false,'whofb')">Solo el docente, porque es la autoridad.</button>
+  <button class="choice" onclick="simpleAnswer(this,false,'whofb')">Solo los estudiantes, porque son quienes usan el aula.</button>
+  <button class="choice" onclick="simpleAnswer(this,true,'whofb')">Estudiantes y personas adultas del aula, con responsabilidades diferenciadas.</button>
+  <div id="whofb" class="feedback"></div>
+ </div>
+
+ <div class="activity">
+  <h3>Actividad 6 · ¿Para qué sirven realmente?</h3>
+  <div id="truefalse"></div>
+  <button class="neutral" onclick="renderTF()">Reintentar</button>
+ </div>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="teoria">
+ <h2>6. Ahora sí: conceptos fundamentales</h2>
+ <div class="callout">
+  <strong>Acuerdos áulicos de convivencia:</strong> son compromisos construidos para organizar la vida cotidiana del aula, proteger derechos, asumir responsabilidades, favorecer el aprendizaje y orientar la prevención y el abordaje de los conflictos.
+ </div>
+ <div class="grid">
+  <div class="card"><strong>Se construyen con participación</strong>No son una lista que una sola persona entrega terminada. Requieren diálogo y escucha.</div>
+  <div class="card"><strong>Expresan conductas concretas</strong>“Portarse bien” es ambiguo. Conviene indicar qué se espera en una situación concreta.</div>
+  <div class="card"><strong>Protegen derechos</strong>El derecho a aprender, a ser escuchado, a no ser discriminado y a participar debe estar presente.</div>
+  <div class="card"><strong>Generan responsabilidades</strong>Un derecho compartido necesita compromisos de estudiantes y personas adultas.</div>
+  <div class="card"><strong>Son posibles y observables</strong>Deben poder cumplirse y permitir analizar si están funcionando.</div>
+  <div class="card"><strong>Son revisables</strong>Un acuerdo no es eterno. Puede modificarse cuando la experiencia muestra que no sirve o es injusto.</div>
+ </div>
+ <h3>Comparar ayuda</h3>
+ <table>
+  <thead><tr><th>Formulación débil</th><th>¿Qué problema tiene?</th><th>Versión mejorada</th></tr></thead>
+  <tbody>
+   <tr><td>“No molestar.”</td><td>Es ambigua: cada persona puede entender algo diferente.</td><td>“Escuchamos sin interrumpir cuando otra persona tiene la palabra, para que todas las voces puedan ser oídas.”</td></tr>
+   <tr><td>“Portarse bien siempre.”</td><td>Es demasiado general y no permite saber qué conducta se espera.</td><td>“Durante el trabajo individual mantenemos un volumen que permita concentrarse y pedimos ayuda sin interrumpir a los demás.”</td></tr>
+   <tr><td>“El que rompe paga.”</td><td>Puede ser automática e injusta; no analiza responsabilidad ni reparación posible.</td><td>“Cuidamos los materiales comunes y, si causamos un daño, participamos en una acción de reparación acordada y posible.”</td></tr>
+   <tr><td>“Prohibido usar el celular.”</td><td>Solo prohíbe y no distingue situaciones ni finalidades.</td><td>“Usamos el celular únicamente cuando la actividad lo requiere o cuando existe una autorización acordada, para cuidar la atención y el aprendizaje.”</td></tr>
+  </tbody>
+ </table>
+ <div class="callout warning"><strong>Importante:</strong> una formulación positiva no significa que todo esté permitido. Significa explicar con claridad qué conducta se espera, qué derecho protege y para qué sirve.</div>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="verificar">
+ <h2>7. ¿Cómo sabemos si un acuerdo está bien escrito?</h2>
+ <p>Usá esta lista como orientación. No reemplaza el debate colectivo.</p>
+ <div class="checklist" id="checklist">
+  <label><input type="checkbox"> ¿Está redactado con claridad?</label>
+  <label><input type="checkbox"> ¿Todas las personas pueden entender lo mismo?</label>
+  <label><input type="checkbox"> ¿Expresa una conducta o compromiso concreto?</label>
+  <label><input type="checkbox"> ¿Es posible de cumplir?</label>
+  <label><input type="checkbox"> ¿Incluye a estudiantes y personas adultas cuando corresponde?</label>
+  <label><input type="checkbox"> ¿Protege algún derecho?</label>
+  <label><input type="checkbox"> ¿Ayuda a aprender y convivir?</label>
+  <label><input type="checkbox"> ¿Evita humillar, discriminar o excluir?</label>
+  <label><input type="checkbox"> ¿Está formulado preferentemente de manera positiva?</label>
+  <label><input type="checkbox"> ¿Permite analizar si se está cumpliendo?</label>
+  <label><input type="checkbox"> ¿Fue construido con participación?</label>
+  <label><input type="checkbox"> ¿Puede revisarse si deja de funcionar?</label>
+ </div>
+ <button class="primary" onclick="scoreChecklist()">Ver resultado orientativo</button>
+ <div id="checkfb" class="feedback"></div>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section id="cierre">
+ <h2>8. Actividades de cierre</h2>
+ <div class="activity">
+  <h3>Opción múltiple</h3>
+  <p>¿Cuál es el principal sentido de un acuerdo áulico?</p>
+  <button class="choice" onclick="simpleAnswer(this,false,'mcqfb')">Tener una lista para castigar más rápido.</button>
+  <button class="choice" onclick="simpleAnswer(this,true,'mcqfb')">Organizar la convivencia, proteger derechos y favorecer el aprendizaje.</button>
+  <button class="choice" onclick="simpleAnswer(this,false,'mcqfb')">Evitar que los estudiantes opinen.</button>
+  <div id="mcqfb" class="feedback"></div>
+ </div>
+ <div class="activity">
+  <h3>Situación problemática</h3>
+  <p>Un acuerdo dice: “Quien llegue tarde queda afuera de la clase”.</p>
+  <label>¿Qué problemas encontrás?</label><textarea></textarea>
+  <label>¿Cómo lo reescribirías para cuidar el derecho a aprender y asumir responsabilidades?</label><textarea></textarea>
+ </div>
+ <div class="activity">
+  <h3>Reflexión individual</h3>
+  <label>Antes pensaba que un acuerdo era...</label><textarea></textarea>
+  <label>Ahora entiendo que...</label><textarea></textarea>
+  <label>Una pregunta que todavía tengo es...</label><textarea></textarea>
+ </div>
+ <div class="activity">
+  <h3>Reflexión grupal</h3>
+  <p>Elijan una de estas frases y argumenten:</p>
+  <ul><li>“Un buen acuerdo no empieza por el castigo, sino por el derecho que busca proteger”.</li><li>“Participar no significa decidir cualquier cosa, sino construir decisiones responsables”.</li><li>“Revisar un acuerdo no es fracasar: es aprender de la experiencia”.</li></ul>
+ </div>
+
+ <h3>Lo que necesitamos saber antes de revisar nuestros acuerdos</h3>
+ <ol>
+  <li>El Régimen Académico organiza aspectos centrales de la escuela secundaria.</li>
+  <li>Busca garantizar trayectorias continuas, completas y relevantes.</li>
+  <li>La Sección VIII regula convivencia y participación escolar.</li>
+  <li>Convivir no es solo evitar conflictos: es aprender a abordarlos democráticamente.</li>
+  <li>Las y los estudiantes participan mediante órganos como el Consejo de Aula y el CEC.</li>
+  <li>Los acuerdos áulicos son compromisos colectivos, no simples órdenes.</li>
+  <li>Deben proteger derechos y generar responsabilidades.</li>
+  <li>Deben favorecer tanto la convivencia como el aprendizaje.</li>
+  <li>Conviene redactarlos de manera clara, concreta, posible y respetuosa.</li>
+  <li>No deben humillar, discriminar ni excluir.</li>
+  <li>Deben permitir analizar si se cumplen.</li>
+  <li>Pueden y deben revisarse cuando la experiencia muestra que no funcionan.</li>
+ </ol>
+ <a class="toplink" href="#top">↑ Volver arriba</a>
+</section>
+
+<section>
+ <details>
+  <summary>Orientaciones para la docente</summary>
+  <h3>Propósito pedagógico</h3>
+  <p>Brindar herramientas conceptuales antes de solicitar que las y los estudiantes evalúen los acuerdos vigentes. La secuencia busca evitar opiniones aisladas del tipo “me gusta/no me gusta” y promover análisis fundamentados.</p>
+  <h3>Errores conceptuales frecuentes</h3>
+  <ul><li>Confundir acuerdo con orden.</li><li>Creer que solo obliga a estudiantes.</li><li>Pensar que convivencia equivale a ausencia de conflicto.</li><li>Suponer que toda consecuencia debe ser punitiva.</li><li>Creer que revisar un acuerdo demuestra debilidad.</li></ul>
+  <h3>Preguntas de intervención</h3>
+  <ul><li>¿Qué derecho busca proteger esta propuesta?</li><li>¿Qué conducta concreta esperamos?</li><li>¿También exige alguna responsabilidad adulta?</li><li>¿Es posible cumplirla en la vida real?</li><li>¿Cómo sabríamos si funciona?</li><li>¿Qué podría hacerse para reparar un daño?</li></ul>
+  <h3>Para que no se convierta en una lista de quejas</h3>
+  <p>Pedir que toda queja se transforme en: problema concreto + derecho afectado + responsabilidad compartida + propuesta posible + modo de revisión.</p>
+  <h3>Distribución sugerida en módulos de 80 minutos</h3>
+  <ol><li>Módulo 1: Régimen Académico y recorrido por las ocho secciones.</li><li>Módulo 2: Sección VIII, Consejo de Aula y CEC.</li><li>Módulo 3: actividades de descubrimiento 1, 2 y 3.</li><li>Módulo 4: actividades 4, 5 y 6; conceptualización.</li><li>Módulo 5: lista de verificación y actividades de cierre.</li><li>Módulo posterior: evaluación de los acuerdos reales del colegio.</li></ol>
+  <h3>Evaluación formativa</h3>
+  <p>Observar si pueden diferenciar orden y acuerdo, reconocer derechos y responsabilidades, justificar una reformulación, escuchar otras voces y construir propuestas posibles.</p>
+ </details>
+</section>
+</main>
+
+<footer>Material educativo basado en el Régimen Académico para el fortalecimiento de la Educación Secundaria de La Pampa. Elaborado para una instancia previa a la revisión de los acuerdos escolares.</footer>
+
+<script>
+let fontSize=16;
+function changeFont(delta){fontSize=Math.max(14,Math.min(22,fontSize+delta));document.documentElement.style.setProperty('--fs',fontSize+'px')}
+function toggleContrast(){document.body.classList.toggle('contrast')}
+function markProgress(){
+ const ids=['regimen','secciones','seccion8','participacion','descubrir','teoria','verificar','cierre'];
+ const seen=ids.filter(id=>sessionStorage.getItem('seen-'+id)).length;
+ const pct=Math.round(seen/ids.length*100);
+ document.getElementById('progress').style.width=pct+'%';
+ document.getElementById('progressText').textContent='Avance orientativo: '+pct+' %. No es una nota.';
+}
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){sessionStorage.setItem('seen-'+e.target.id,'1');markProgress()}}),{threshold:.35});
+['regimen','secciones','seccion8','participacion','descubrir','teoria','verificar','cierre'].forEach(id=>obs.observe(document.getElementById(id)));
+function checkRegimen(){
+ const c=[...document.querySelectorAll('.regcheck')]; const correct=c[0].checked&&c[1].checked&&c[2].checked&&!c[3].checked;
+ const f=document.getElementById('regfb');f.className='feedback '+(correct?'ok':'no');
+ f.textContent=correct?'Bien: evaluación, trayectorias y convivencia sí forman parte del Régimen. El color de las carpetas no.':'Revisá: el Régimen regula cuestiones pedagógicas, administrativas y de convivencia, no detalles arbitrarios como el color de una carpeta.';
+}
+function simpleAnswer(btn,ok,id){
+ btn.parentElement.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ const f=document.getElementById(id);f.className='feedback '+(ok?'ok':'no');
+ f.textContent=ok?'Correcto. La respuesta considera el alcance del problema y la participación democrática.':'Revisá la opción: pensá quiénes están afectados, qué ámbito corresponde y si la respuesta favorece participación y derechos.';
+}
+const classifyData=[
+ ['“No se permite hablar.”','prohibición'],['“Ojalá todos nos llevemos bien.”','deseo'],
+ ['“Escuchamos sin interrumpir para que todas las voces puedan participar.”','acuerdo'],
+ ['“La docente decide que nadie puede cambiarse de lugar.”','orden'],
+ ['“Los materiales se devuelven al terminar la actividad.”','regla'],
+ ['“Si dañamos algo, participamos en una acción de reparación acordada.”','consecuencia']
+];
+function renderClassify(){
+ const c=document.getElementById('classify');c.innerHTML='';
+ classifyData.forEach((it,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<strong>${i+1}. ${it[0]}</strong><select id="cl-${i}"><option>Elegí...</option><option>orden</option><option>prohibición</option><option>deseo</option><option>regla</option><option>acuerdo</option><option>consecuencia</option></select><button class="secondary" onclick="checkClass(${i},'${it[1]}')">Comprobar</button><div id="clf-${i}" class="feedback"></div>`;c.appendChild(d)})
+}
+function checkClass(i,a){const v=document.getElementById('cl-'+i).value,f=document.getElementById('clf-'+i);f.className='feedback '+(v===a?'ok':'no');f.textContent=v===a?'Correcto.':'Revisá qué distingue una imposición, una expectativa, una pauta compartida y una respuesta ante un incumplimiento.'}
+const detData=[
+ ['“Portarse bien.”','general'],['“El que molesta queda afuera.”','humillante'],['“Nunca equivocarse.”','imposible'],
+ ['“Escuchamos sin interrumpir cuando otra persona habla.”','claro'],['“No usar nada nunca.”','prohibicion'],
+ ['“Cuidamos los materiales comunes y reparamos los daños cuando corresponde.”','responsabilidad']
+];
+function renderDetectives(){
+ const c=document.getElementById('detectives');c.innerHTML='';
+ detData.forEach((it,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<strong>${it[0]}</strong><select id="dt-${i}"><option>Elegí el rasgo principal...</option><option value="general">Demasiado general</option><option value="humillante">Humillante o excluyente</option><option value="imposible">Imposible de cumplir</option><option value="claro">Claro y concreto</option><option value="prohibicion">Solo prohibición</option><option value="responsabilidad">Responsabilidad y reparación</option></select><button class="secondary" onclick="checkDet(${i},'${it[1]}')">Comprobar</button><div id="dtf-${i}" class="feedback"></div>`;c.appendChild(d)})
+}
+function checkDet(i,a){const v=document.getElementById('dt-'+i).value,f=document.getElementById('dtf-'+i);f.className='feedback '+(v===a?'ok':'no');f.textContent=v===a?'Bien detectado.':'Volvé a mirar: ¿es claro, posible, respetuoso y concreto?'}
+function reviewRewrite(){
+ const t=document.getElementById('rewrite').value.trim(),f=document.getElementById('rewritefb');
+ const positive=!/^(no|prohibido)/i.test(t),enough=t.length>35,purpose=/para|porque|así/i.test(t);
+ const ok=positive&&enough&&purpose;f.className='feedback '+(ok?'ok':'no');
+ f.textContent=ok?'La redacción parece concreta, positiva y explica una finalidad. Falta debatir colectivamente si es justa y posible.':'Agregá una conducta concreta, evitá empezar solo con una prohibición y explicá para qué sirve el acuerdo.';
+}
+const tfData=[
+ ['Los acuerdos sirven principalmente para castigar.',false],['Una vez escritos no se pueden modificar.',false],
+ ['Solo deben cumplirlos los estudiantes.',false],['Los acuerdos pueden ayudar a aprender.',true],
+ ['Un acuerdo debe poder revisarse.',true],['Las responsabilidades también alcanzan a personas adultas.',true]
+];
+function renderTF(){
+ const c=document.getElementById('truefalse');c.innerHTML='';
+ tfData.forEach((it,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<strong>${it[0]}</strong><button class="choice" onclick="checkTF(${i},true,${it[1]},this)">Verdadero</button><button class="choice" onclick="checkTF(${i},false,${it[1]},this)">Falso</button><div id="tff-${i}" class="feedback"></div>`;c.appendChild(d)})
+}
+function checkTF(i,v,a,btn){btn.parentElement.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');const f=document.getElementById('tff-'+i);f.className='feedback '+(v===a?'ok':'no');f.textContent=v===a?'Correcto. Justificá con una idea del material.':'Revisá: los acuerdos buscan participación, derechos, responsabilidades y aprendizaje, no una obediencia automática.'}
+function scoreChecklist(){
+ const n=[...document.querySelectorAll('#checklist input')].filter(x=>x.checked).length,f=document.getElementById('checkfb');
+ f.className='feedback '+(n>=10?'ok':'no');
+ f.textContent=n>=10?'El acuerdo reúne muchos criterios valiosos. Igual debe analizarse colectivamente y en contexto.':n>=7?'Hay una base, pero todavía conviene revisar varios aspectos antes de aprobarlo.':'Faltan criterios importantes: claridad, derechos, participación, posibilidad de cumplimiento o revisión.';
+}
+renderClassify();renderDetectives();renderTF();markProgress();
+</script>
+</body>
+</html>
